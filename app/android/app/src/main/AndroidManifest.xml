@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Progress stays on this phone: no cloud backup. -->
     <application
+        android:allowBackup="false"
         android:label="یه لحظه! (آزمایشی)"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

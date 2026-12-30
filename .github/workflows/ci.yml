@@ -52,5 +52,6 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze
       - run: flutter test
+      - run: bash tool/test_build_apk.sh
       # Debug-signed test build; nothing is uploaded.
       - run: flutter build apk --release --split-per-abi --target-platform android-arm64

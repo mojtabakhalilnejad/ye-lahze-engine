@@ -15,7 +15,12 @@ Future<void> main() async {
       'Vazirmatn',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  runApp(YeLahzeApp(pack: await loadDemoPack(rootBundle)));
+  runApp(
+    YeLahzeApp(
+      pack: await loadDemoPack(rootBundle),
+      progress: await loadProgress(),
+    ),
+  );
 }
 
 class YeLahzeApp extends StatefulWidget {
@@ -24,8 +29,12 @@ class YeLahzeApp extends StatefulWidget {
     required this.pack,
     this.chapterNames = demoChapterNames,
     this.spriteBuilder = placeholderSprite,
+    this.progress,
   });
   final Pack pack;
+
+  /// From [loadProgress]. Without it nothing is saved.
+  final Progress? progress;
 
   /// Chapter id to display name.
   final Map<String, String> chapterNames;
@@ -38,11 +47,11 @@ class YeLahzeApp extends StatefulWidget {
 }
 
 class _YeLahzeAppState extends State<YeLahzeApp> {
-  final _progress = Progress();
+  late final _progress = widget.progress ?? Progress();
 
   @override
   void dispose() {
-    _progress.dispose();
+    if (widget.progress == null) _progress.dispose();
     super.dispose();
   }
 

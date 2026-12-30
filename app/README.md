@@ -7,7 +7,8 @@ cd app
 flutter pub get --enforce-lockfile
 flutter analyze
 flutter test
-flutter build apk --release --split-per-abi --target-platform android-arm64
+bash tool/test_build_apk.sh   # tests the build script with a fake flutter
+tool/build_apk.sh OUT_DIR     # APKs marked with their source commit
 ```
 
-Test builds are signed with the debug key. Nothing has been tried on a real device yet.
+Progress is saved on the phone only, and cloud backup is off. Test builds are signed with the debug key. Nothing has been tried on a real device yet.
