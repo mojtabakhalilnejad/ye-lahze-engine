@@ -1,0 +1,9 @@
+name: stage_contract
+description: Versioned stage contract, validator and solver for "Ye Lahze". Pure Dart, no Flutter dependency.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+dev_dependencies:
+  test: 1.31.0
+  lints: 6.1.0

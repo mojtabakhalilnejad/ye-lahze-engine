@@ -1,0 +1,35 @@
+{
+  "button-off": {
+    "status": "planned"
+  },
+  "button-on": {
+    "status": "planned"
+  },
+  "arrow-down": {
+    "status": "planned"
+  },
+  "arrow-up": {
+    "status": "planned"
+  },
+  "square": {
+    "status": "planned"
+  },
+  "slot": {
+    "status": "planned"
+  },
+  "disc": {
+    "status": "planned"
+  },
+  "star-off": {
+    "status": "planned"
+  },
+  "star-on": {
+    "status": "planned"
+  },
+  "panel": {
+    "status": "planned"
+  },
+  "card": {
+    "status": "planned"
+  }
+}

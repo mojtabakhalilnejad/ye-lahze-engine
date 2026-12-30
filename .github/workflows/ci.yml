@@ -1,0 +1,56 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/stage_contract
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Dart 3.14.4 (checksum pinned)
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo dart.zip https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.4/sdk/dartsdk-linux-x64-release.zip
+          echo "182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070  dart.zip" | sha256sum -c
+          unzip -q dart.zip
+          echo "$PWD/dart-sdk/bin" >> "$GITHUB_PATH"
+      - run: dart pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - run: dart test
+      - run: dart run bin/validate.dart example
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Flutter 3.50.4 (checksum pinned)
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
+          echo "42e2c5ae1fb14b1653570b17d5f7b30d11cc3fb412d03e695ef8150bb8abf468  flutter.tar.xz" | sha256sum -c
+          tar -xf flutter.tar.xz
+          echo "$PWD/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter --disable-analytics
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+      # Debug-signed test build; nothing is uploaded.
+      - run: flutter build apk --release --split-per-abi --target-platform android-arm64

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-shapes",
+  "chapter": "demo",
+  "order": 1,
+  "mechanic": "gestures",
+  "title": "شکل‌ها",
+  "prompt": "هر چهار شکل را کامل کن.",
+  "objects": [
+    {
+      "id": "button",
+      "layer": 1,
+      "rect": {
+        "x": 0.05,
+        "y": 0.05,
+        "w": 0.35,
+        "h": 0.3
+      },
+      "initial": "off",
+      "states": {
+        "off": {
+          "sprite": "button-off",
+          "label": "دکمه، خاموش"
+        },
+        "on": {
+          "sprite": "button-on",
+          "label": "دکمه، روشن"
+        }
+      }
+    },
+    {
+      "id": "arrow",
+      "layer": 1,
+      "rect": {
+        "x": 0.6,
+        "y": 0.05,
+        "w": 0.35,
+        "h": 0.3
+      },
+      "initial": "down",
+      "states": {
+        "down": {
+          "sprite": "arrow-down",
+          "label": "فلش رو به پایین"
+        },
+        "up": {
+          "sprite": "arrow-up",
+          "label": "فلش رو به بالا"
+        }
+      }
+    },
+    {
+      "id": "square",
+      "layer": 1,
+      "rect": {
+        "x": 0.05,
+        "y": 0.42,
+        "w": 0.2,
+        "h": 0.16
+      },
+      "initial": "small",
+      "states": {
+        "small": {
+          "sprite": "square",
+          "label": "مربع کوچک"
+        },
+        "big": {
+          "sprite": "square",
+          "label": "مربع بزرگ",
+          "rect": {
+            "x": 0.05,
+            "y": 0.42,
+            "w": 0.35,
+            "h": 0.28
+          }
+        }
+      }
+    },
+    {
+      "id": "slot",
+      "layer": 1,
+      "rect": {
+        "x": 0.6,
+        "y": 0.42,
+        "w": 0.35,
+        "h": 0.28
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "slot",
+          "label": "جای خالی گرد"
+        },
+        "full": {
+          "sprite": "slot",
+          "label": "جای گرد، پر"
+        }
+      }
+    },
+    {
+      "id": "disc",
+      "layer": 2,
+      "rect": {
+        "x": 0.4,
+        "y": 0.78,
+        "w": 0.2,
+        "h": 0.16
+      },
+      "initial": "free",
+      "states": {
+        "free": {
+          "sprite": "disc",
+          "label": "دایره"
+        },
+        "placed": {
+          "sprite": "disc",
+          "label": "دایره در جای خود",
+          "rect": {
+            "x": 0.675,
+            "y": 0.48,
+            "w": 0.2,
+            "h": 0.16
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "press-button",
+      "gesture": "tap",
+      "object": "button",
+      "label": "زدن دکمه",
+      "when": {
+        "object": "button",
+        "state": "off"
+      },
+      "set": {
+        "button": "on"
+      }
+    },
+    {
+      "id": "turn-arrow",
+      "gesture": "rotate",
+      "object": "arrow",
+      "label": "چرخاندن فلش",
+      "when": {
+        "object": "arrow",
+        "state": "down"
+      },
+      "set": {
+        "arrow": "up"
+      }
+    },
+    {
+      "id": "grow-square",
+      "gesture": "scale",
+      "object": "square",
+      "label": "بزرگ کردن مربع",
+      "when": {
+        "object": "square",
+        "state": "small"
+      },
+      "set": {
+        "square": "big"
+      }
+    },
+    {
+      "id": "disc-to-slot",
+      "gesture": "drag",
+      "object": "disc",
+      "target": "slot",
+      "label": "بردن دایره به جای گرد",
+      "when": {
+        "object": "disc",
+        "state": "free"
+      },
+      "set": {
+        "disc": "placed",
+        "slot": "full"
+      }
+    },
+    {
+      "id": "disc-to-button",
+      "gesture": "drag",
+      "object": "disc",
+      "target": "button",
+      "label": "بردن دایره به دکمه",
+      "when": {
+        "object": "disc",
+        "state": "free"
+      },
+      "feedback": "دایره اینجا جا نمی‌شود."
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "button",
+        "state": "on"
+      },
+      {
+        "object": "arrow",
+        "state": "up"
+      },
+      {
+        "object": "square",
+        "state": "big"
+      },
+      {
+        "object": "slot",
+        "state": "full"
+      }
+    ]
+  },
+  "hints": [
+    "هر شکل یک کار متفاوت می‌خواهد.",
+    "دکمه را بزن، فلش را بچرخان، مربع را بزرگ کن و دایره را در جای گرد بگذار."
+  ],
+  "why": "این مرحلهٔ ساختگی هر چهار ژست را می‌آزماید.",
+  "joke": "همه سر جای خودشان!",
+  "solution": [
+    "press-button",
+    "turn-arrow",
+    "grow-square",
+    "disc-to-slot"
+  ]
+}

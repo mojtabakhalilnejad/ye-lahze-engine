@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-layers",
+  "chapter": "demo",
+  "order": 2,
+  "mechanic": "layers",
+  "title": "لایه‌ها",
+  "prompt": "ستاره را روشن کن.",
+  "objects": [
+    {
+      "id": "star",
+      "layer": 1,
+      "rect": {
+        "x": 0.3,
+        "y": 0.3,
+        "w": 0.4,
+        "h": 0.32
+      },
+      "initial": "hidden-star",
+      "states": {
+        "hidden-star": {
+          "hidden": true
+        },
+        "off": {
+          "sprite": "star-off",
+          "label": "ستارهٔ خاموش"
+        },
+        "on": {
+          "sprite": "star-on",
+          "label": "ستارهٔ روشن"
+        }
+      }
+    },
+    {
+      "id": "panel",
+      "layer": 2,
+      "rect": {
+        "x": 0.25,
+        "y": 0.25,
+        "w": 0.5,
+        "h": 0.4
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "panel",
+          "label": "صفحهٔ بسته"
+        },
+        "open": {
+          "sprite": "panel",
+          "label": "صفحهٔ کنار رفته",
+          "rect": {
+            "x": 0.25,
+            "y": 0.7,
+            "w": 0.5,
+            "h": 0.25
+          }
+        }
+      }
+    },
+    {
+      "id": "card",
+      "role": "prompt",
+      "layer": 3,
+      "rect": {
+        "x": 0.05,
+        "y": 0.02,
+        "w": 0.9,
+        "h": 0.18
+      },
+      "initial": "still",
+      "states": {
+        "still": {
+          "sprite": "card",
+          "label": "کارت سؤال"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "open-panel",
+      "gesture": "tap",
+      "object": "panel",
+      "label": "زدن صفحه",
+      "when": {
+        "object": "panel",
+        "state": "closed"
+      },
+      "set": {
+        "panel": "open",
+        "star": "off"
+      }
+    },
+    {
+      "id": "tap-open-panel",
+      "gesture": "tap",
+      "object": "panel",
+      "label": "زدن صفحه",
+      "when": {
+        "object": "panel",
+        "state": "open"
+      },
+      "feedback": "صفحه قبلاً کنار رفته است."
+    },
+    {
+      "id": "light-star",
+      "gesture": "tap",
+      "object": "star",
+      "label": "زدن ستاره",
+      "set": {
+        "star": "on"
+      }
+    }
+  ],
+  "win": {
+    "object": "star",
+    "state": "on"
+  },
+  "hints": [
+    "چیزی زیر صفحه است.",
+    "صفحه را بزن، بعد ستاره را."
+  ],
+  "why": "ستاره تا کنار رفتن صفحه دیده نمی‌شد.",
+  "joke": "روشن شد!",
+  "solution": [
+    "open-panel",
+    "light-star"
+  ]
+}
